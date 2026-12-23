@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Josh Carlson (KK6JDC) — Engineering Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='4' fill='%23141517'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='26' fill='%23e8eaed'%3EJC%3C/text%3E%3Crect x='14' y='49' width='36' height='5' fill='%23e07b39'/%3E%3C/svg%3E" />
+  <style>
+    :root { --bg:#141517; --surface:#1c1e21; --border:#2f3339; --text:#e8eaed; --muted:#9aa0a6; --accent:#e07b39; --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; --mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace; }
+    *,*::before,*::after { box-sizing:border-box; }
+    html,body { margin:0; padding:0; background:var(--bg); color:var(--text); font-family:var(--sans); font-size:15px; line-height:1.6; }
+    a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+    .container { max-width:1040px; margin:0 auto; padding:0 18px; }
+    .mono { font-family:var(--mono); }
+    .muted { color:var(--muted); }
+    header { position:sticky; top:0; background:var(--bg); border-bottom:1px solid var(--border); z-index:20; }
+    .nav-inner { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:12px 18px; max-width:1040px; margin:0 auto; }
+    .brand { font-weight:700; color:var(--text); } .brand span { font-family:var(--mono); font-size:12px; color:var(--muted); margin-left:8px; font-weight:400; }
+    nav { display:flex; flex-wrap:wrap; gap:14px; font-size:13.5px; } nav a { color:var(--muted); } nav a:hover { color:var(--text); }
+    .section { padding:52px 0; border-bottom:1px solid var(--border); }
+    .section-head { margin-bottom:24px; }
+    .kicker { font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--accent); display:block; margin-bottom:4px; }
+    h1 { margin:0 0 8px; font-size:clamp(2rem,4vw,2.8rem); letter-spacing:-0.03em; line-height:1.1; }
+    h2 { margin:0; font-size:1.6rem; letter-spacing:-0.02em; }
+    h3 { margin:0 0 8px; font-size:1.12rem; }
+    h4 { margin:12px 0 4px; font-size:0.85rem; font-family:var(--mono); color:var(--accent); text-transform:uppercase; }
+    .hero-grid { display:grid; grid-template-columns:1fr; gap:24px; align-items:center; }
+    @media(min-width:760px){ .hero-grid { grid-template-columns:1.5fr 1fr; } }
+    .projects-grid { display:grid; grid-template-columns:1fr; gap:18px; }
+    @media(min-width:700px){ .projects-grid { grid-template-columns:repeat(2,1fr); } }
+    .project-card { background:var(--surface); border:1px solid var(--border); border-radius:4px; overflow:hidden; display:flex; flex-direction:column; }
+    .project-card.is-featured { border-top:2px solid var(--accent); }
+    .project-body { padding:16px; display:flex; flex-direction:column; gap:8px; flex:1; }
+    .project-tag { font-family:var(--mono); font-size:11px; text-transform:uppercase; color:var(--accent); }
+    .figure { margin:0; background:var(--bg); border-bottom:1px solid var(--border); }
+    .img-frame img { width:100%; display:block; max-height:280px; object-fit:cover; }
+    .img-empty { padding:28px 16px; text-align:center; color:var(--muted); font-size:12px; }
+    figcaption { padding:8px 12px; font-family:var(--mono); font-size:11.5px; color:var(--muted); }
+    .skill-tags { display:flex; flex-wrap:wrap; gap:6px; }
+    .skill-tags span { font-family:var(--mono); font-size:11px; padding:2px 7px; border:1px solid var(--border); border-radius:4px; background:var(--bg); color:var(--muted); }
+    .card-actions { display:flex; flex-wrap:wrap; gap:12px; padding-top:8px; margin-top:auto; font-size:13px; }
+    .cs-block { background:var(--surface); border:1px solid var(--border); border-radius:4px; padding:18px; margin-bottom:14px; }
+    .evidence-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-top:12px; }
+    .table-wrap { overflow-x:auto; margin-top:12px; border:1px solid var(--border); border-radius:4px; }
+    table.data-table { width:100%; border-collapse:collapse; font-size:13px; }
+    table.data-table th, table.data-table td { padding:8px 10px; border-bottom:1px solid var(--border); text-align:left; }
+    table.data-table th { background:#24272b; font-family:var(--mono); font-size:11px; color:var(--muted); }
+    .resume-sheet { background:var(--surface); border:1px solid var(--border); border-radius:4px; padding:22px; }
+    .btn { display:inline-block; background:#24272b; border:1px solid var(--border); color:var(--text); padding:7px 12px; border-radius:4px; font-size:13px; cursor:pointer; }
+    .btn-primary { background:var(--accent); border-color:var(--accent); color:#141517; font-weight:600; }
+    .btn-sm { padding:5px 10px; font-size:12px; }
+    footer { padding:26px 0 36px; font-size:13px; color:var(--muted); }
+    .footer-inner { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+    @media print {
+      html,body { background:#fff !important; color:#111 !important; }
+      header, footer, .no-print, .section:not(#resume) { display:none !important; }
+      #resume { border:0 !important; padding:0 !important; }
+      .resume-sheet { background:#fff !important; border-color:#ccc !important; color:#111 !important; }
+      a { color:#111 !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="#home">Josh Carlson<span>KK6JDC</span></a>
+      <nav><a href="#home">About</a><a href="#projects">Projects</a><a href="#case-study">Case Study</a><a href="#resume">Resume</a><a href="#skills">Skills</a><a href="#goals">Goals</a></nav>
+    </div>
+  </header>
+  <main>
+    <section class="section" id="home">
+      <div class="container hero-grid">
+        <div>
+          <span class="kicker">Principles of Engineering (POE) · Portfolio v1</span>
+          <h1>Josh Carlson</h1>
+          <p>I am 17 years old and a junior at Amador Valley High School in the San Francisco Bay Area. I am interested in electrical engineering, live event lighting, and amateur radio (KK6JDC).</p>
+          <div class="skill-tags" style="margin:14px 0 18px;"><span>Fusion 360</span><span>KiCad</span><span>Bambu Slicer</span><span>LightBurn</span></div>
+          <a class="btn btn-primary no-print" href="#case-study">Read Featured Case Study →</a>
+        </div>
+        
+      </div>
+    </section>
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Projects</span>
+          <h2>Engineering Projects</h2>
+        </div>
+        <div class="projects-grid">
+          <article class="project-card is-featured">
+            <figure class="figure"><div class="img-frame img-empty"><span class="mono">images/el-trut.jpg</span></div><figcaption>A picture of El Trut.</figcaption></figure>
+            <div class="project-body">
+              <span class="project-tag">Featured Case Study</span>
+              <h3>Tug of War Challenge</h3>
+              <p>In this project we were tasked with making a vehicle that would compete in a tug of war against other bots. In our period, our vehicle, named &quot;el trut&quot;, performed 1st in our period and 2nd across all periods. We maximized weight, friction and torque in this build.</p>
+              <p class="meta-line"><strong>My Role:</strong> I helped build the basket on top and construct the drive assembly.</p>
+              <div class="skill-tags"><span>Mechanical Advantage</span><span>VEX V5</span></div>
+              <div class="extra-notes"><p>Weight during competition: 50lbs<br>Maximum Weight Towed: &gt;300lbs</p></div>
+              
+              <div class="card-actions">
+                <a href="#case-study">Read Full Case Study →</a>
+                <a href="https://docs.google.com/presentation/d/1GzQyDMe8v8LlMqDxzLHlJHu-M3xn7Fy956YeUy01BKk/edit?usp=sharing" target="_blank" rel="noopener noreferrer">https://docs.google.com/presentation/d/1GzQyDMe8v8LlMqDxzLHlJHu-M3xn7Fy956YeUy01BKk/edit?usp=sharing ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="project-card">
+            <figure class="figure"><div class="img-frame img-empty"><span class="mono">images/robot-flange.jpg</span></div><figcaption>A picture of a flange prototype.</figcaption></figure>
+            <div class="project-body">
+              <span class="project-tag">Honors Principles of Engineering - Semester 1</span>
+              <h3>Robot Toolhead Hot Swap Project</h3>
+              <p>Clorox tasked our group with designing an efficient toolhead swap system. One of the constraints was that it need to be operable with 1 hand. We used magnets and interlocking pieces to achieve the goal.</p>
+              <p class="meta-line"><strong>My Role:</strong> I helped print the flange pieces as well as gathering materials and inserting the mganets into the print.</p>
+              <div class="skill-tags"><span>Fusion 360</span><span>Bambu Slicer</span><span>3D Printing</span></div>
+              <div class="extra-notes"><p>32 Magnets<br>&gt;10lbs attraction force</p></div>
+              
+              
+            </div>
+          </article>
+          <article class="project-card">
+            <figure class="figure"><div class="img-frame img-empty"><span class="mono">images/seal.jpg</span></div><figcaption>A picture of our &quot;seal&quot;</figcaption></figure>
+            <div class="project-body">
+              <span class="project-tag">Honors Principles of Engineering - Semester 1</span>
+              <h3>Silly Walks</h3>
+              <p>Our take on a seals silly walk using VEX pieces and custom 3D printed &quot;flippers&quot;. The seal robot scoots itself forward replicating the galumphing motion a seal makes to move on land.</p>
+              <p class="meta-line"><strong>My Role:</strong> I helped mostly with 3D printing the TPU fin.</p>
+              <div class="skill-tags"><span>Fusion 360</span><span>Bambu Slicer</span><span>3D Printing</span><span>VEX V5</span></div>
+              
+              
+              
+            </div>
+          </article>
+          <article class="project-card">
+            <figure class="figure"><div class="img-frame img-empty"><span class="mono">images/winch.jpg</span></div><figcaption>A picture of the winch</figcaption></figure>
+            <div class="project-body">
+              <span class="project-tag">Honors Principles of Engineering - Semester 1</span>
+              <h3>Winch Retrofit Project</h3>
+              <p>We were tasked with comparing small or large axles in a winch to see how lift speed and power consumption is affected. We found a large diameter axle was most power and time efficient.</p>
+              <p class="meta-line"><strong>My Role:</strong> I helped with integral structural design and conducting the tests.</p>
+              <div class="skill-tags"><span>VEX V5</span></div>
+              
+              
+              <div class="card-actions">
+                
+                <a href="https://docs.google.com/presentation/d/1OT68ohxGnvm_3fLCQmyIHMZVsX9iCRX8Qrxt3UQIJLE/edit?usp=sharing" target="_blank" rel="noopener noreferrer">https://docs.google.com/presentation/d/1OT68ohxGnvm_3fLCQmyIHMZVsX9iCRX8Qrxt3UQIJLE/edit?usp=sharing ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="case-study">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Featured Case Study · 8 of 20 Points</span>
+          <h2>Tug of War Challenge</h2>
+        </div>
+        <div class="cs-block"><h3>1 · Challenge &amp; My Role</h3><p>Our teams challenge was to design a tractor that would win in every tug of war challenge we put it in. Our bot could not be any bigger than 45cm x 45cm x 45cm and had to use 5 or less wheels. I helped with coming up with ideas and building much of the bot.</p></div>
+        <div class="cs-block"><h3>2 · Concepts &amp; Engineering Principles</h3><p>We decided that high torque and low speed was most important for the success of the bot. We also determined that using high friction wheels and making the bot as heavy as possible would help prevent it being pulled by other bots. In a stroke of genius, group member Thomas came up with the idea to use a worm gear to get our gear ratio. This led to use having a 60:1 ratio with only a singular gear. The one-way nature of the worm gear also prevents the motor from slipping backwards. We also incorporated a large basket on top of the chassis that could be used to load weights into. Our bot could not move very fast but it was very powerful. The large power draw did mean we ran through batteries pretty quickly however.</p></div>
+        <div class="cs-block"><h3>3 · Evidence &amp; Results</h3><p>In our tests, we were able at most transport a 150lb person standing on top of the basket along with 8 stacked stools and one person on a swivel chair tied together behind it. Additionally, it was able to transport a 200lb adult on top and multiple tables and a resource cart. This proves the power we got from our worm gears.</p>
+<p>Additionally, we won 1st in our period and 2nd overall compared to all other periods proving our design was very well made. &quot;El Trut&quot; more than exceeded our expectations.</p><div class="table-wrap"><table class="data-table"><thead><tr><th></th><th>Condition</th><th>Trial</th><th>Interval (s)</th><th>Measured motor RPM</th><th>Wheel turns</th><th>Travel distance (cm)</th><th>&quot;Motor power</th><th>code (W)&quot;</th><th>&quot;Motor torque</th><th>code (N·m)&quot;</th><th>Observation / unavailable reading</th></tr></thead><tbody><tr><td></td><td>Wheels up</td><td>1</td><td>17.92</td><td>3.35</td><td>1.00</td><td></td><td>1.30</td><td>0.06</td><td></td><td></td><td></td></tr><tr><td></td><td>Wheels up</td><td>2</td><td>18.20</td><td>3.30</td><td>1.00</td><td></td><td>1.30</td><td>0.06</td><td></td><td></td><td></td></tr><tr><td></td><td>Wheels up</td><td>3</td><td>18.06</td><td>3.32</td><td>1.00</td><td></td><td>1.35</td><td>0.06</td><td></td><td></td><td></td></tr><tr><td></td><td>On ground</td><td>1</td><td>18.05</td><td>3.32</td><td>1.00</td><td>22.00</td><td>1.34</td><td>0.06</td><td></td><td></td><td></td></tr><tr><td></td><td>On ground</td><td>2</td><td>18.04</td><td>3.33</td><td>1.00</td><td>21.00</td><td>1.29</td><td>0.06</td><td></td><td></td><td></td></tr><tr><td></td><td>On ground</td><td>3</td><td>18.24</td><td>3.29</td><td>1.00</td><td>22.00</td><td>1.26</td><td>0.07</td><td></td><td></td><td></td></tr></tbody></table></div></div>
+        <div class="cs-block"><h3>4 · Skills I Built</h3><p>I learned a lot about what makes a vehicle have a lot of torque and how to build rigid and durable structures out of VEX pieces.</p></div>
+        <div class="cs-block"><h3>5 · Impact &amp; Next Time</h3><p>I would try to figure out what caused us to lose when paired against the all period finalist. I would also try to add more space for weight to be placed and try to lower the center of mass to be closer to the ground.</p></div>
+        
+      </div>
+    </section>
+    <section class="section" id="resume">
+      <div class="container">
+        <div class="section-head" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;">
+          <div><span class="kicker">Resume</span><h2>Resume</h2></div>
+          <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">Print / Save Resume PDF</button>
+            <a class="btn btn-sm" href="files/Josh_Carlson_Resume.pdf">PDF Copy ↗</a>
+          </div>
+        </div>
+        <div class="resume-sheet">
+          <h3>Josh Carlson · KK6JDC</h3>
+          <h4>Education</h4><p>Amador Valley High School — Junior (17 years old)<br>Principles of Engineering (POE)</p>
+          <h4>Core Tools &amp; Software</h4><p>Fusion 360, KiCad, Bambu Slicer, LightBurn</p>
+          
+          <h4>Licenses &amp; Awards</h4><p>Amateur Radio License — Callsign KK6JDC</p>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head"><span class="kicker">Skills &amp; Tools</span><h2>Software &amp; Fabrication</h2></div>
+        <div class="skill-tags"><span>Fusion 360</span><span>KiCad</span><span>Bambu Slicer</span><span>LightBurn</span></div>
+      </div>
+    </section>
+    <section class="section" id="goals">
+      <div class="container">
+        <div class="section-head"><span class="kicker">Goals</span><h2>What's Next</h2></div>
+        <div class="cs-block"><h3>Fields &amp; Careers I'm Exploring</h3><p class="muted">[Add fields, careers, or paths you are curious about.]</p></div>
+        <div class="cs-block"><h3>One Thing to Add by May</h3><p class="muted">[Add one specific project or skill to add for Portfolio v2.]</p></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container footer-inner">
+      <div>Josh Carlson · KK6JDC · San Francisco Bay Area</div>
+      <div style="display:flex;flex-wrap:wrap;gap:14px;"></div>
+    </div>
+  </footer>
+</body>
+</html>
